@@ -1,0 +1,3 @@
+2026-02-10 23:20:20.818212+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "CURRENCIES" not found (this database is empty); SQL statement:
+select c1_0.code from currencies c1_0 where upper(c1_0.code)=upper(?) fetch first ? rows only [42104-224]
