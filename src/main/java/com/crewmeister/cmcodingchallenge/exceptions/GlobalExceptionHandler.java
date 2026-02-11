@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<ErrorResponseDTO> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
 		String message = ex.getBindingResult().getFieldErrors().stream()
-				.map(error -> String.format("Invalid field '%s': %s", error.getField(), error.getRejectedValue()))
+				.map(error -> String.format("Invalid field '%s': %s", error.getField(), error.getDefaultMessage()))
 				.findFirst().orElse("Invalid Request");
 
 		return badRequest(message);
