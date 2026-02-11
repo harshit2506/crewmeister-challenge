@@ -50,7 +50,8 @@ public class ExchangeRateServiceImpl implements ExchangeRateService {
 				.findTopByBaseCurrencyAndTargetCurrencyAndRateDateLessThanEqualOrderByRateDateDesc(
 						exchangeRateQuery.baseCurrency(), exchangeRateQuery.targetCurrency(), exchangeRateQuery.date())
 				.orElseThrow(() -> new ExchangeRateNotAvailableException(
-						"No exchange rate available for " + exchangeRateQuery));
+						String.format("No exchange rate available for currency '%s' on date %s",
+								exchangeRateQuery.targetCurrency(), exchangeRateQuery.date())));
 		CachedExchangeRate cached = entityMapper.toCached(entity, exchangeRateQuery.date());
 		cache.put(cacheKey, cached);
 		return responseMapper.fromCache(cached);

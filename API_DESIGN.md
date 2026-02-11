@@ -282,7 +282,7 @@ A **422 Unprocessable Entity** is returned when the request is valid but cannot 
 * Ideally adaptor should reside in a separate code repository, and would just expose the interfaces to the using Service.
 * The ingestion code would also reside in a different repository, marking separation of concerns.
 * In ingestion process, store the raw JSON which is received from the Bundesbank on daily data load cron job. We can use this json as that day's source of truth and maintain a life cycle of this JSON. Updating of data can be done in a single go, and if the process somehow fails, the JSON can be used to again save the record or debug issues.
-* A separate CRON job can be created to handle the Public Holidays and skip the cron in case of a holiday.
+* A separate CRON job can be created to handle the Public Holidays and skip the daily data load cron in case of a holiday.
 * Create beans for database based on profile.
 
 ---
