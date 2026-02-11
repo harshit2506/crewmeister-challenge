@@ -20,12 +20,12 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ErrorResponseDTO> handleInvalidPage(InvalidPageException ex) {
 		return badRequest(ex.getMessage());
 	}
-	
+
 	@ExceptionHandler(InvalidCursorException.class)
 	public ResponseEntity<ErrorResponseDTO> handleInvalidCursorException(InvalidCursorException ex) {
 		return badRequest(ex.getMessage());
 	}
-	
+
 	@ExceptionHandler(ConstraintViolationException.class)
 	public ResponseEntity<ErrorResponseDTO> handleConstraintViolation(ConstraintViolationException ex) {
 		return badRequest(ex.getMessage());
@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ResponseEntity<ErrorResponseDTO> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
-		return badRequest("Invalid value for query parameter: " + ex.getName());
+		return badRequest("Invalid value for query parameter: " + ex.getPropertyName());
 	}
 
 	@ExceptionHandler(MissingServletRequestParameterException.class)
@@ -44,8 +44,8 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<ErrorResponseDTO> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
 		String message = ex.getBindingResult().getFieldErrors().stream()
-				.map(error -> error.getField() + ": " + error.getDefaultMessage()).findFirst()
-				.orElse("Invalid request body");
+				.map(error -> String.format("Invalid field '%s': %s", error.getField(), error.getRejectedValue()))
+				.findFirst().orElse("Invalid Request");
 
 		return badRequest(message);
 	}

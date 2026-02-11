@@ -53,7 +53,7 @@ public class ExchangeRateController {
 	@GetMapping("v1/exchange-rate/bulk")
 	public ResponseEntity<ExchangeRateBulkResponseDTO> getBulkRates(
 			@RequestParam(defaultValue = Constants.EUR_BASE_CURRENCY, required= false) @Pattern(regexp = "(?i)^EUR$", message = "Base currency must be EUR") String baseCurrency,
-			@RequestParam(required = false) @Pattern(regexp = "^[A-Z]{3}$", message = "Target currency must be a 3-letter ISO code") String lastTargetCurrency,
+			@RequestParam(required = false) @Pattern(regexp = "(?i)^(?!EUR$)[A-Z]{3}$", message = "Target currency must be a 3-letter ISO code and not EUR") String lastTargetCurrency,
 			@RequestParam(required = false) @ValidSupportedDate LocalDate lastRateDate,
 			@RequestParam(defaultValue = "50") @Min(value = 0) @Max(200) int limit) {
 		if ((lastTargetCurrency == null) != (lastRateDate == null)) {

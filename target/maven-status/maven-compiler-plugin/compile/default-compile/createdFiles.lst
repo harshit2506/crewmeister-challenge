@@ -21,7 +21,6 @@ com/crewmeister/cmcodingchallenge/dto/ExchangeRateDTO.class
 com/crewmeister/cmcodingchallenge/adaptor/ExchangeRateAdaptor.class
 com/crewmeister/cmcodingchallenge/exchange/mapper/ExchangeRateEntityMapper.class
 com/crewmeister/cmcodingchallenge/dto/ErrorResponseDTO$ErrorResponseDTOBuilder.class
-com/crewmeister/cmcodingchallenge/currency/repository/CurrencyRepository.class
 com/crewmeister/cmcodingchallenge/dto/CurrencyDTO.class
 com/crewmeister/cmcodingchallenge/adaptor/models/Structure.class
 com/crewmeister/cmcodingchallenge/dto/ExchangeRateDTO$ExchangeRateDTOBuilder.class
@@ -30,13 +29,13 @@ com/crewmeister/cmcodingchallenge/adaptor/models/DataFrequency.class
 com/crewmeister/cmcodingchallenge/exchange/ExchangeRateController.class
 com/crewmeister/cmcodingchallenge/entities/Currencies$CurrenciesBuilder.class
 com/crewmeister/cmcodingchallenge/dto/CurrencyRateDTO$CurrencyRateDTOBuilder.class
+com/crewmeister/cmcodingchallenge/repository/ExchangeRateRepository.class
 com/crewmeister/cmcodingchallenge/adaptor/models/CurrencyPair.class
 com/crewmeister/cmcodingchallenge/dto/ErrorResponseDTO.class
 com/crewmeister/cmcodingchallenge/config/WebClientConfig.class
 com/crewmeister/cmcodingchallenge/exceptions/ExchangeRateNotAvailableException.class
 com/crewmeister/cmcodingchallenge/adaptor/models/DataSuffix.class
 com/crewmeister/cmcodingchallenge/config/CacheConfig.class
-com/crewmeister/cmcodingchallenge/currency/repository/ExchangeRateRepository.class
 com/crewmeister/cmcodingchallenge/dto/ExchangeRateQuery.class
 com/crewmeister/cmcodingchallenge/constants/Constants.class
 com/crewmeister/cmcodingchallenge/dto/CurrencyResponseDTO$CurrencyResponseDTOBuilder.class
@@ -65,6 +64,7 @@ com/crewmeister/cmcodingchallenge/helper/Utils.class
 com/crewmeister/cmcodingchallenge/adaptor/models/DataSet.class
 com/crewmeister/cmcodingchallenge/exchange/service/ExchangeRateIngestionService.class
 com/crewmeister/cmcodingchallenge/adaptor/models/ExchangeRateFetchRequest.class
+com/crewmeister/cmcodingchallenge/repository/CurrencyRepository.class
 com/crewmeister/cmcodingchallenge/adaptor/models/DataVariant.class
 com/crewmeister/cmcodingchallenge/dto/PaginationDTO$PaginationDTOBuilder.class
 com/crewmeister/cmcodingchallenge/exceptions/GlobalExceptionHandler.class
